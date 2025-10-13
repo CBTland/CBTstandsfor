@@ -61,7 +61,7 @@ body.obs-mode {
 }
 
 body.obs-mode .container {
-    background: rgba(0, 0, 0, 0.7); /* Slightly opaque black container for OBS */
+    background: rgba(0, 0, 0, 0.7); /* More transparent black container for OBS */
 }
 
 /* Header Styles */
@@ -838,15 +838,15 @@ footer .social-links {
       );
       const data = await response.json();
 
-      // Filter by part of speech
-      const filteredWords = data.filter(word => word.tags?.includes(partOfSpeech));
+      // Filter by part of speech and exclude one-letter words
+      const filteredWords = data.filter(word => word.tags?.includes(partOfSpeech) && word.word.length > 1);
       if (filteredWords.length > 0) {
         // Pick a random word, clean it, and return
         const randomIndex = Math.floor(Math.random() * filteredWords.length);
         return cleanWord(filteredWords[randomIndex].word);
       } else {
-        // Fallback in case no words are found
-        return startingLetter.toUpperCase();
+        // Fallback in case no valid words are found
+        return startingLetter.toUpperCase() + startingLetter.toLowerCase(); // e.g., "Cc" instead of "C"
       }
     }
 

@@ -55,6 +55,15 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
+/* OBS mode styles */
+body.obs-mode {
+    background-color: transparent;
+}
+
+body.obs-mode .container {
+    background: rgba(255, 255, 255, 0.9); /* Semi-transparent container for OBS */
+}
+
 /* Header Styles */
 header {
     position: fixed;
@@ -73,6 +82,10 @@ header {
 
 header.scrolled {
     background: rgba(0, 0, 0, 0.8);
+}
+
+body.obs-mode header {
+    display: none; /* Hide header in OBS mode */
 }
 
 .home-link {
@@ -111,6 +124,10 @@ main {
     align-items: center;
     padding: 150px 20px 40px;
     text-align: center;
+}
+
+body.obs-mode main {
+    padding: 20px; /* Reduced padding for OBS mode */
 }
 
 h1 {
@@ -256,6 +273,10 @@ body.light-mode .timezone-list li {
     background: rgba(34, 106, 182, 0.2);
 }
 
+body.obs-mode .menu-toggle {
+    display: none; /* Hide menu toggle in OBS mode */
+}
+
 .menu {
     position: fixed;
     bottom: 80px;
@@ -268,6 +289,10 @@ body.light-mode .timezone-list li {
 
 .menu.active {
     display: flex;
+}
+
+body.obs-mode .menu {
+    display: none; /* Hide menu in OBS mode */
 }
 
 .page-links {
@@ -429,6 +454,10 @@ footer {
     border-top: 1px solid rgba(160, 160, 160, 0.2);
 }
 
+body.obs-mode footer {
+    display: none; /* Hide footer in OBS mode */
+}
+
 footer .social-links {
     justify-content: flex-start;
 }
@@ -443,7 +472,7 @@ footer .social-links {
     border: 1px solid var(--border-color);
     text-align: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    min-height: 150px; /* Added to prevent resizing when CBT text loads */
+    min-height: 150px; /* Prevents resizing when CBT text loads */
 }
 
 /* Responsive adjustments for container min-height */
@@ -793,6 +822,11 @@ footer .social-links {
   </footer>
 
   <script>
+    // Check for ?OBS in URL and apply styles
+    if (window.location.search === '?OBS') {
+      document.body.classList.add('obs-mode');
+    }
+
     // Helper function to capitalize the first letter and remove spaces
     function cleanWord(word) {
       return word.charAt(0).toUpperCase() + word.slice(1).replace(/\s+/g, '');
